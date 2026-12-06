@@ -1,48 +1,48 @@
-# Relazioni modulari con segni: esperimento esatto
+# Signed modular relations: an exact experiment
 
-## Domanda misurata
+## Research question
 
-Per etichette indipendenti uniformi `k_i` in `Z/(2^n Z)`, si cerca il supporto minimo di un vettore
+For independent uniform labels `k_i` in `Z/(2^n Z)`, find the minimum support of a vector
 
 $$
 \delta\in\{-1,0,1\}^m,\qquad
 \sum_i\delta_i k_i\equiv 2^{n-1}\pmod{2^n}.
 $$
 
-Il supporto è il numero di coefficienti non nulli. Se nessuna relazione esiste, il risultato è `no_relation`, non un limite inferiore dovuto a interruzione della ricerca.
+The support is the number of nonzero coefficients. If no relation exists, the result is `no_relation`, rather than a lower bound caused by a search cutoff.
 
-## File
+## Files
 
-- `signed_relations.py`: algoritmo e procedura di verifica/riproduzione.
-- `signed_relations_raw.csv`: tutte le 2.000 istanze, comprese etichette, supporto minimo, testimone e tempo del solver.
-- `signed_relations_summary.json`: istogrammi, seed, versioni, piattaforma, durata e hash SHA256 del sorgente usato.
-- `signed_relations_cdf.csv`: frequenze cumulative empiriche e maggiorazione teorica di unione per ogni supporto.
+- `signed_relations.py`: algorithm, validation, and reproduction procedure.
+- `signed_relations_raw.csv`: all 2,000 instances, including labels, minimum support, witness, and solver runtime.
+- `signed_relations_summary.json`: histograms, seed, versions, platform, runtime, and SHA256 hash of the source used.
+- `signed_relations_cdf.csv`: empirical cumulative frequencies and the theoretical union bound for each support size.
 
-## Riproduzione
+## Reproduction
 
-Richiede Python 3 e NumPy. Il calcolo registrato ha usato Python 3.12.16 e NumPy 2.3.5.
+Python 3 and NumPy are required. The recorded computation used Python 3.12.16 and NumPy 2.3.5.
 
 ```bash
 python signed_relations.py --seed 2026120601 --trials 100
 ```
 
-Le impostazioni predefinite sono `n = 8, 12, 16, 20, 24` e `m = 12, 16, 20, 22`. Le etichette sono estratte con `numpy.random.default_rng`, generatore PCG64. I risultati combinatori sono riproducibili; i tempi dipendono dalla macchina.
+The default settings are `n = 8, 12, 16, 20, 24` and `m = 12, 16, 20, 22`. Labels are drawn using `numpy.random.default_rng` with the PCG64 generator. The combinatorial results are reproducible; runtimes depend on the machine.
 
-Il programma rifiuta input non interi, etichette fuori da `[0,2^n)`, `n<1`, `n>62`, griglie con `m≤0`, `trials≤0` e seed negativi. Il limite superiore di `m` controlla la rappresentabilità degli indici ternari (`m≤78` su questa piattaforma a 64 bit); non significa che le griglie vicine a tale limite siano materialmente eseguibili. Il certificato della congruenza usa interi Python per evitare overflow nel prodotto scalare finale.
+The program rejects noninteger inputs, labels outside `[0,2^n)`, `n<1`, `n>62`, grids with `m≤0`, `trials≤0`, and negative seeds. The upper limit on `m` ensures that ternary indices are representable (`m≤78` on this 64-bit platform); it does not imply that grids near this limit are computationally feasible. The congruence certificate uses Python integers to avoid overflow in the final dot product.
 
-## Perché il solver è esatto
+## Why the solver is exact
 
-Si divide l'insieme delle variabili in due metà. Per ogni metà vengono enumerate **tutte** le assegnazioni in `{-1,0,1}`. Per ogni residuo si conserva un'assegnazione di peso minimo. Questo non elimina una soluzione migliore: a parità di residuo, un'assegnazione più pesante non può migliorare alcun accoppiamento con l'altra metà. Si cercano quindi tutti gli accoppiamenti di residui la cui somma vale il bersaglio, e si minimizza la somma dei pesi.
+The variables are split into two halves. **All** assignments in `{-1,0,1}` are enumerated for each half. A minimum-weight assignment is retained for each residue. This cannot discard a better solution: for a fixed residue, a heavier assignment cannot improve any pairing with the other half. All residue pairs summing to the target are then examined, and their combined weight is minimized.
 
-Il solver ricostruisce un testimone per ogni soluzione trovata e ne verifica sia il peso sia la congruenza. La complessità delle tabelle è esponenziale nel numero di etichette: circa `3^(m/2)` assegnazioni per metà, più l'ordinamento. Non è un algoritmo polinomiale per il problema generale.
+The solver reconstructs a witness for every solution found and verifies both its weight and its congruence. The tables have exponential complexity in the number of labels: approximately `3^(m/2)` assignments per half, plus sorting. This is not a polynomial-time algorithm for the general problem.
 
-Prima dell'esperimento vengono eseguiti 106 controlli: 100 istanze confrontate con enumerazione indipendente di tutte le `3^m` assegnazioni, e 6 esempi fissi. I controlli comprendono casi privi di relazione, etichette nulle e ripetute, e congruenze che richiedono più variabili.
+Before the experiment, 106 checks are performed: 100 instances compared with independent enumeration of all `3^m` assignments, and 6 fixed examples. The checks include instances without a relation, zero and repeated labels, and congruences requiring multiple variables.
 
-## Risultati
+## Results
 
-Durata complessiva registrata nell'ultima esecuzione: **21,97 secondi**. Ogni riga rappresenta 100 istanze indipendenti. La mediana e l'intervallo sono calcolati **soltanto sulle istanze con una relazione**.
+Total recorded runtime of the latest execution: **21.97 seconds**. Each row represents 100 independent instances. The median and range are calculated **only over instances with a relation**.
 
-| n | m | Relazione trovata | Nessuna relazione | Supporto mediano, se esiste | Intervallo, se esiste |
+| n | m | Relation found | No relation | Median support, if a relation exists | Range, if a relation exists |
 |---:|---:|---:|---:|---:|---:|
 | 8 | 12 | 100 | 0 | 3 | 1–4 |
 | 8 | 16 | 100 | 0 | 2 | 1–3 |
@@ -56,7 +56,7 @@ Durata complessiva registrata nell'ultima esecuzione: **21,97 secondi**. Ogni ri
 | 16 | 16 | 100 | 0 | 5 | 2–6 |
 | 16 | 20 | 100 | 0 | 5 | 3–6 |
 | 16 | 22 | 100 | 0 | 4 | 2–5 |
-| 20 | 12 | 20 | 80 | 8,5 | 4–10 |
+| 20 | 12 | 20 | 80 | 8.5 | 4–10 |
 | 20 | 16 | 100 | 0 | 7 | 4–9 |
 | 20 | 20 | 100 | 0 | 6 | 4–7 |
 | 20 | 22 | 100 | 0 | 6 | 4–7 |
@@ -65,11 +65,11 @@ Durata complessiva registrata nell'ultima esecuzione: **21,97 secondi**. Ogni ri
 | 24 | 20 | 100 | 0 | 8 | 4–10 |
 | 24 | 22 | 100 | 0 | 7 | 4–9 |
 
-Le mediane condizionate per impostazioni con molte istanze insolubili non descrivono una garanzia sull'insieme delle istanze. In particolare, la mediana 8 per `n=24,m=12` proviene da **una sola** istanza su 100.
+Conditional medians for settings with many insoluble instances do not provide a guarantee over all instances. In particular, the median of 8 for `n=24,m=12` comes from **a single** instance out of 100.
 
-## Confronto con il limite probabilistico
+## Comparison with the probability bound
 
-Per ogni vettore non nullo con coefficienti `-1,0,1`, la somma modulare è uniforme: almeno un coefficiente è `+1` oppure `-1`, invertibile modulo `2^n`. Inoltre `delta` e `-delta` individuano lo stesso evento, poiché il bersaglio `2^(n-1)` è il proprio opposto modulo `2^n`. Quindi
+For each fixed nonzero vector with coefficients `-1,0,1`, the modular sum is uniform: at least one coefficient is `+1` or `-1`, which is invertible modulo `2^n`. Moreover, `delta` and `-delta` define the same event, because the target `2^(n-1)` is its own additive inverse modulo `2^n`. Therefore,
 
 $$
 \Pr[r_{\min}\le r]
@@ -77,22 +77,22 @@ $$
 \min\!\left\{1,\frac1{2^n}\sum_{j=1}^{\min(r,m)}\binom mj2^{j-1}\right\}.
 $$
 
-Non occorre assumere indipendenza fra questi eventi. Il file CDF riporta questa maggiorazione e la frequenza empirica. Una frequenza empirica su 100 prove può superare la maggiorazione della **probabilità vera** a causa della fluttuazione statistica: non costituirebbe una confutazione del teorema.
+Independence between these events is not required. The CDF file reports this upper bound and the empirical frequency. An empirical frequency over 100 trials can exceed the bound on the **true probability** because of statistical fluctuations; this would not refute the theorem.
 
-## Interpretazione corretta
+## Interpretation
 
-1. Aumentare il numero di etichette rende più frequenti relazioni e supporti piccoli.
-2. Esistenza di una relazione, ricerca efficiente della relazione e costruzione di una misura quantistica efficace sono tre questioni diverse.
-3. Il supporto minimo fornisce una condizione necessaria sul numero di qubit che devono entrare nel cono causale di una singola uscita, nel modello unitario a porte a due qubit. Non prova da solo che una misura con quella profondità abbia una probabilità di successo utile.
-4. I dati fino a `n=24` non stabiliscono la strettezza asintotica del limite di profondità. Il solver qui impiegato è esponenziale in `m`.
-5. Nessun circuito quantistico è stato simulato da questo esperimento: vengono studiate esattamente le relazioni combinatorie sulle etichette.
+1. Increasing the number of labels makes relations and small supports more common.
+2. The existence of a relation, efficient discovery of that relation, and construction of an effective quantum measurement are three different questions.
+3. Minimum support provides a necessary condition on the number of qubits that must enter the causal cone of a single output in the unitary two-qubit-gate model. It does not by itself show that a measurement at that depth has a useful success probability.
+4. Data up to `n=24` do not establish the asymptotic tightness of the depth bound. The solver used here is exponential in `m`.
+5. This experiment does not simulate a quantum circuit; it studies the combinatorial relations among the labels exactly.
 
-Per esempio, per `n=24,m=22`, il supporto mediano 7 implica soltanto una condizione necessaria di almeno `ceil(log2(7))=3` strati di porte a due qubit per una singola uscita. Non fornisce un circuito a tre strati, né una garanzia sulla sua accuratezza.
+For example, for `n=24,m=22`, the median support of 7 implies only a necessary condition of at least `ceil(log2(7))=3` layers of two-qubit gates for a single output. It does not provide a three-layer circuit or a guarantee on its accuracy.
 
-## Grafico riproducibile
+## Reproducible figure
 
 ```bash
 python generate_figures.py
 ```
 
-Il comando usa i due file di riepilogo JSON già presenti e produce `dcp_relations_parity.png` e `dcp_relations_parity.svg`. Il pannello A riporta la CDF del supporto minimo a `n=24`, mantenendo nel denominatore anche le istanze senza relazione. Il pannello B riporta la mediana della probabilità ottimale per `n=8,12,16`; le bande rappresentano il minimo e il massimo **osservati**, non intervalli di confidenza. `figures_metadata.json` registra Matplotlib 3.10.8 e gli hash di sorgente, dati e immagini.
+The command reads the two existing JSON summary files and produces `dcp_relations_parity.png` and `dcp_relations_parity.svg`. Panel A shows the minimum-support CDF at `n=24`, keeping instances without a relation in the denominator. Panel B shows the median optimal success probability for `n=8,12,16`; the bands represent the **observed** minimum and maximum, not confidence intervals. `figures_metadata.json` records Matplotlib 3.10.8 and hashes of the source, data, and images.

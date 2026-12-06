@@ -43,7 +43,7 @@ def main():
     })
     fig, axes = plt.subplots(1, 2, figsize=(12.2, 6.2))
     fig.subplots_adjust(left=0.075, right=0.98, bottom=0.24, top=0.83, wspace=0.25)
-    fig.suptitle('DCP: disponibilità delle relazioni e informazione sulla parità',
+    fig.suptitle('DCP: relation availability and parity information',
                  fontsize=15, fontweight='bold', y=0.965)
 
     ax = axes[0]
@@ -54,9 +54,9 @@ def main():
         cdf = [sum(histogram.get(str(j), 0) for j in range(1, r + 1))/item['trials']
                for r in support]
         ax.step(support, cdf, where='post', linewidth=2, color=color,
-                label=f"m = {item['m']}  ({item['found']}/{item['trials']} con relazione)")
-    ax.set(title='A  Supporto minimo delle relazioni, n = 24',
-           xlabel='Supporto massimo r', ylabel=r'Frequenza empirica $P(r_{\min}\leq r)$',
+                label=f"m = {item['m']}  ({item['found']}/{item['trials']} with a relation)")
+    ax.set(title='A  Minimum relation support, n = 24',
+           xlabel='Maximum support r', ylabel=r'Empirical frequency $P(r_{\min}\leq r)$',
            xlim=(0, max_support), ylim=(-0.025, 1.035))
     ax.set_xticks([0, 4, 8, 12, 16, 20, 22])
     ax.set_yticks(np.linspace(0, 1, 6))
@@ -74,8 +74,8 @@ def main():
         ax.fill_between(m, minimum, maximum, color=color, alpha=0.14, linewidth=0)
         ax.plot(m, median, marker=marker, markersize=5, linewidth=2, color=color,
                 label=f'n = {n}')
-    ax.set(title='B  Accuratezza ottimale sulla parità',
-           xlabel='Numero di campioni di fase m',
+    ax.set(title='B  Optimal parity accuracy',
+           xlabel='Number of phase samples m',
            ylabel=r'$P_{\mathrm{opt}}=1/2+\beta$',
            xlim=(min(parity['m_values'])-0.5, max(parity['m_values'])+0.5),
            ylim=(0.475, 1.025))
@@ -85,13 +85,13 @@ def main():
     ax.legend(loc='lower right', frameon=True, framealpha=0.95)
 
     fig.text(0.075, 0.145,
-             f'A: {relation_trials} istanze per m; i casi senza relazione restano nel denominatore.',
+             f'A: {relation_trials} instances per m; instances without a relation remain in the denominator.',
              fontsize=10)
     fig.text(0.075, 0.105,
-             f'B: {parity_trials} istanze per (n, m); linee = mediane, bande = min–max osservati, non intervalli di confidenza.',
+             f'B: {parity_trials} instances per (n, m); lines = medians; bands = observed min–max, not confidence intervals.',
              fontsize=10)
     fig.text(0.075, 0.065,
-             'Etichette uniformi indipendenti. Il valore ottimale è informativo: non include il costo di realizzare la misura.',
+             'Independent uniform labels. The optimum is information-theoretic and excludes the measurement implementation cost.',
              fontsize=10, color='#444444')
     title = 'DCP: signed modular relations and optimal parity information'
     description = ('Panel A: unconditional empirical CDF of minimum signed support at n=24. '

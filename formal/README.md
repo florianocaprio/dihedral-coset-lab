@@ -1,43 +1,43 @@
-# Nucleo formale del criterio di parità DCP
+# Formal core of the DCP parity criterion
 
-Questo progetto contiene una dimostrazione effettivamente compilata in **Lean 4.19.0**, con **Mathlib v4.19.0** fissata al commit `c44e0c8ee63ca166450922a373c7409c5d26b00b`.
+This project contains a proof compiled and checked with **Lean 4.19.0**, using **Mathlib v4.19.0** pinned to commit `c44e0c8ee63ca166450922a373c7409c5d26b00b`.
 
-La verifica riguarda identità esatte di analisi di Fourier finita e un criterio esistenziale di distinguibilità. Non costituisce una dimostrazione di vantaggio quantistico, di difficoltà computazionale o dell'esistenza di un nuovo algoritmo efficiente.
+The verification covers exact identities in finite Fourier analysis and an existential distinguishability criterion. It does not establish a quantum advantage, computational hardness, or the existence of a new efficient algorithm.
 
-## Enunciato principale
+## Main result
 
-Siano $N>0$, $h\in\mathbb Z_N$ con $h+h=0$, e $f:B\to\mathbb Z_N$, dove $B$ è finito e non vuoto. Sia
+Let $N>0$, let $h\in\mathbb Z_N$ satisfy $h+h=0$, and let $f:B\to\mathbb Z_N$, where $B$ is finite and nonempty. Write
 
 $$\chi(a)=\exp(2\pi i a/N).$$
 
-Il file usa il carattere canonico `ZMod.stdAddChar` di Mathlib. Definiamo direttamente tramite somme di Fourier i due kernel
+The source uses Mathlib's canonical character `ZMod.stdAddChar`. The two kernels are defined directly by Fourier sums:
 
 $$
 K_\pm(x,y)=\frac1{N|B|}\sum_{s\in\mathbb Z_N}
 [1\pm\chi(sh)]\chi(s(f(x)-f(y))).
 $$
 
-La dimostrazione formale stabilisce
+The formal proof establishes
 
 $$
 K_+(x,y)-K_-(x,y)=
 \begin{cases}
-2/|B| & \text{se } f(x)-f(y)=h,\\
-0 & \text{altrimenti}.
+2/|B| & \text{if } f(x)-f(y)=h,\\
+0 & \text{otherwise}.
 \end{cases}
 $$
 
-Ne segue l'equivalenza esatta
+This yields the exact equivalence
 
 $$K_+\ne K_-\iff\exists x,y\in B:\ f(x)-f(y)=h.$$
 
-Quando $h\ne0$, è inoltre verificato che $\chi(sh)=(-1)^{\operatorname{val}(s)}$. Pertanto i pesi $1\pm\chi(sh)$ sono precisamente due volte gli indicatori della parità del rappresentante canonico. Le formule `evenKernel_eq_parity_sum` e `oddKernel_eq_parity_sum` rendono esplicito il collegamento alle somme condizionate sulla parità. L'identità `phase_outer` verifica il fattore di fase di ogni elemento del proiettore esterno.
+For $h\ne0$, the proof also verifies $\chi(sh)=(-1)^{\operatorname{val}(s)}$. Thus the weights $1\pm\chi(sh)$ are exactly twice the indicators of the parity of the canonical representative. The identities `evenKernel_eq_parity_sum` and `oddKernel_eq_parity_sum` make the connection to sums conditioned on parity explicit. The identity `phase_outer` verifies the phase factor in each entry of the outer product.
 
-Per il cubo booleano $B=\{0,1\}^r$ e
+For the Boolean cube $B=\{0,1\}^r$ and
 
 $$f(x)=\sum_j k_jx_j,$$
 
-il risultato è ulteriormente specializzato e dimostrato in entrambe le direzioni:
+the result is further specialized and proved in both directions:
 
 $$
 K_+\ne K_-\iff
@@ -45,49 +45,49 @@ K_+\ne K_-\iff
 \sum_j\delta_jk_j=h\pmod N.
 $$
 
-Per la direzione verso il testimone si pone $\delta=x-y$. Per il viceversa, ogni vettore con coefficienti $-1,0,1$ viene costruito come differenza di due stringhe booleane. Le proprietà $q+q=0$ e $q\ne0$ in $\mathbb Z_{2q}$, per $q>0$, sono anch'esse verificate. Si può dunque usare $h=N/2$ nel caso di modulo pari.
+The forward implication takes $\delta=x-y$. Conversely, every vector with coefficients in $\{-1,0,1\}$ is constructed as the difference of two Boolean strings. The identities $q+q=0$ and $q\ne0$ in $\mathbb Z_{2q}$, for $q>0$, are also verified. Hence $h=N/2$ can be used when the modulus is even.
 
-**La parola “esiste” è essenziale.** Il teorema non fornisce un algoritmo classico efficiente per estrarre $\delta$ dalla descrizione di un circuito. Non consente di dedurre che ogni circuito distinguitore debba prima risolvere esplicitamente un subset sum nel proprio controllo classico.
+**The existential quantifier is essential.** The theorem does not provide an efficient classical algorithm for extracting $\delta$ from a circuit description. It does not imply that every distinguishing circuit must first solve a subset-sum instance explicitly within its classical control.
 
-## Cosa viene verificato
+## Verified statements
 
-| Enunciato Lean | Contenuto |
+| Lean statement | Content |
 | --- | --- |
-| `phase_sum` | Ortogonalità esatta dei caratteri di $\mathbb Z_N$. |
-| `phase_conj`, `phase_outer` | Coniugazione complessa e fattore di fase del prodotto esterno. |
-| `spectral_peak` | Correlazione normalizzata uguale a 1 alla frequenza corretta e 0 altrove. |
-| `phase_of_nonzero_involution` | Il carattere di un elemento non nullo di ordine due vale $-1$. |
-| `phase_mul_involution` | Identità di parità $\chi(sh)=(-1)^{\operatorname{val}(s)}$. |
-| `even_weight`, `odd_weight` | Identificazione dei pesi di parità con indicatori. |
-| `evenKernel_eq_parity_sum`, `oddKernel_eq_parity_sum` | Espressione esplicita come somme di Fourier sui settori di parità. |
-| `kernel_difference` | Formula esatta, elemento per elemento, della differenza dei kernel. |
-| `kernels_ne_iff_relation` | Criterio esistenziale necessario e sufficiente per un generico insieme di frequenze. |
-| `signedDifference_values`, `cubeFrequency_sub` | Costruzione del vettore firmato e identità sulla frequenza del cubo. |
-| `signed_relation_of_cube_kernels_ne` | Necessità della relazione firmata. |
-| `cube_kernels_ne_iff_signed_relation` | Equivalenza esatta con la relazione firmata sul cubo booleano. |
-| `half_add_half`, `half_ne_zero` | Proprietà del semiperiodo in $\mathbb Z_{2q}$. |
+| `phase_sum` | Exact character orthogonality on $\mathbb Z_N$. |
+| `phase_conj`, `phase_outer` | Complex conjugation and the phase factor of the outer product. |
+| `spectral_peak` | Normalized correlation equal to 1 at the correct frequency and 0 elsewhere. |
+| `phase_of_nonzero_involution` | The character of a nonzero element of order two equals $-1$. |
+| `phase_mul_involution` | The parity identity $\chi(sh)=(-1)^{\operatorname{val}(s)}$. |
+| `even_weight`, `odd_weight` | Identification of parity weights with indicator functions. |
+| `evenKernel_eq_parity_sum`, `oddKernel_eq_parity_sum` | Explicit expressions as Fourier sums over the parity sectors. |
+| `kernel_difference` | The exact entrywise formula for the difference between the kernels. |
+| `kernels_ne_iff_relation` | A necessary and sufficient existential criterion for a general frequency map. |
+| `signedDifference_values`, `cubeFrequency_sub` | Construction of the signed vector and the Boolean-cube frequency identity. |
+| `signed_relation_of_cube_kernels_ne` | Necessity of the signed relation. |
+| `cube_kernels_ne_iff_signed_relation` | Exact equivalence with the signed relation on the Boolean cube. |
+| `half_add_half`, `half_ne_zero` | Properties of the half-period in $\mathbb Z_{2q}$. |
 
-## Limiti della formalizzazione
+## Scope and limitations
 
-Le matrici sono rappresentate come funzioni `B → B → ℂ`; non viene usata una libreria di oggetti fisici “stato quantistico”. L'identità sulle loro entrate è verificata. Non sono formalizzati separatamente positività, traccia unitaria o un'interfaccia generale alle operazioni di misura.
+Matrices are represented as functions `B → B → ℂ`; the project does not use a library of physical objects representing quantum states. The identity between their entries is verified. Positivity, unit trace, and a general interface to measurement operations are not formalized separately.
 
-Restano fuori da questo progetto:
+The following are outside the scope of this project:
 
-- la rappresentazione completa del DCP e della preparazione degli stati;
-- le probabilità di misura X/Y, il limite di Hoeffding e il relativo union bound;
-- la norma di traccia e il teorema di Helstrom;
-- il modello di circuito e la crescita del cono causale;
-- il conteggio probabilistico delle relazioni e il limite asintotico sulla profondità;
-- un algoritmo per trovare i testimoni, la sua complessità e qualsiasi separazione quantistica/classica;
-- una rivendicazione di novità bibliografica.
+- a complete representation of the DCP and state preparation;
+- X/Y measurement probabilities, Hoeffding's inequality, and the associated union bound;
+- the trace norm and Helstrom's theorem;
+- the circuit model and the growth of the causal cone;
+- probabilistic counting of relations and the asymptotic depth bound;
+- an algorithm for finding witnesses, its complexity, and any quantum/classical separation;
+- a claim of novelty relative to the literature.
 
-L'eventuale uso del nucleo formale in una dimostrazione più ampia richiede di verificare le ipotesi e questi ulteriori passaggi. Un'identità corretta non certifica automaticamente tutte le conclusioni informali costruite attorno ad essa.
+Using this formal core in a broader proof requires checking its hypotheses and establishing these additional steps. A correct identity does not automatically certify every informal conclusion built upon it.
 
-## Riprodurre la verifica
+## Reproducing the verification
 
-Prerequisiti: Git e `elan`/Lean. Il file `lean-toolchain` seleziona la versione esatta di Lean. Il manifest blocca anche le dipendenze transitive.
+Prerequisites: Git and `elan`/Lean. The `lean-toolchain` file selects the exact Lean version. The manifest also pins transitive dependencies.
 
-Dalla directory `formal`:
+From the `formal` directory:
 
 ```bash
 lake exe cache get Mathlib/Analysis/SpecialFunctions/Complex/CircleAddChar.lean Mathlib/Tactic.lean
@@ -95,18 +95,18 @@ lake build
 lake env lean DCPParity.lean
 ```
 
-Il secondo comando scarica gli oggetti compilati di Mathlib richiesti dal progetto. Senza cache, Lake può compilare le dipendenze, con un costo di tempo e memoria maggiore.
+The first command downloads the compiled Mathlib objects required by the project. Without the cache, Lake can compile the dependencies, at a greater cost in time and memory.
 
-L'ultimo comando controlla nuovamente il file e stampa le dipendenze assiomatiche dei teoremi principali. La prima verifica in questo workspace ha usato il binario ufficiale Lean 4.19.0 e la stessa Mathlib; il comando esatto e l'output sono conservati in `verification.log`.
+The final command checks the source again and prints the axiomatic dependencies of the main theorems. The original verification used the official Lean 4.19.0 binary and the same Mathlib revision; the exact command and its output are recorded in `verification.log`.
 
-## Audit della prova
+## Proof audit
 
-`DCPParity.lean` non introduce assiomi e non contiene prove ammesse. I comandi `#print axioms` dichiarano soltanto assiomi standard di Lean/Mathlib:
+`DCPParity.lean` introduces no axioms and contains no admitted proofs. The `#print axioms` commands report only standard Lean/Mathlib axioms:
 
 ```text
 propext, Classical.choice, Quot.sound
 ```
 
-Non compare `sorryAx`. Le proprietà elementari del semiperiodo usano un sottoinsieme di questi assiomi. Questa è una prova controllata dal kernel nel quadro fondazionale standard di Lean; non una pretesa di dimostrazione priva di qualunque assioma.
+The output does not contain `sorryAx`. The elementary half-period results use a subset of these axioms. This is a kernel-checked proof within Lean's standard foundations; it is not a claim of a proof without any axioms.
 
-`verification.log` riporta anche l'hash SHA-256 del sorgente controllato. Le directory di toolchain, Mathlib e `.lake` sono escluse dal materiale del progetto.
+`verification.log` also records the SHA-256 hash of the checked source. Toolchain, Mathlib, and `.lake` directories are excluded from the project materials.

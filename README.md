@@ -15,7 +15,7 @@ The central distinction is between:
 | Resource | Purpose |
 | --- | --- |
 | [Mathematical note](docs/mathematical_note.md) | Definitions, proofs, circuit model, and precise limitations |
-| [Risposta alla review, in italiano](docs/review_response_it.md) | Main corrections and interpretation of the results |
+| [Response to the review](docs/review_response.md) | Main corrections and interpretation of the results |
 | [Bibliography audit](docs/bibliography.md) | Primary references and version dates checked on 6 December 2026 |
 | [Signed-relation experiment](experiments/README.md) | Exact minimum-support search on 2,000 random instances |
 | [Parity-information experiment](experiments/PARITY_ADVANTAGE.md) | Optimal statistical bias on 300 random instances |

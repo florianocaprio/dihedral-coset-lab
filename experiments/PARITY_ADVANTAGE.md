@@ -1,82 +1,90 @@
-# Informazione sulla parità: esistenza e intensità del segnale
+# Parity information: signal existence and strength
 
-Questo secondo esperimento è separato dalla ricerca del supporto minimo. Misura il **vantaggio ottimale informativo** nel distinguere un segreto uniforme pari da un segreto uniforme dispari, per etichette fissate.
+This second experiment is separate from the minimum-support search. It measures the **optimal information-theoretic advantage** in distinguishing a uniformly random even secret from a uniformly random odd secret, for fixed labels.
 
-## Formula valutata
+## Evaluated formula
 
-Sia `c[u]` il numero di vettori binari `x` con `k·x = u mod N`, con `N=2^n`. Poniamo
+Let `c[u]` be the number of binary vectors `x` satisfying `k·x = u mod N`, where `N=2^n`. Define
 
 $$
 \beta(\mathbf k)=2^{-m}\sum_{u=0}^{N/2-1}\sqrt{c[u]c[u+N/2]}.
 $$
 
-La probabilità ottimale è
+The optimal success probability is
 
 $$
 P_{\rm opt}=\frac12+\beta(\mathbf k).
 $$
 
-La derivazione teorica usa la decomposizione in coppie di residui opposti e il limite di Helstrom. Il programma controlla inoltre la formula su 18 piccole istanze costruendo direttamente le matrici densità dei segreti pari e dispari e confrontando il risultato con un calcolo dei loro autovalori. Un diciannovesimo controllo usa l'esempio analitico riportato sotto.
+The theoretical derivation uses a decomposition into pairs of opposite residues and the Helstrom bound. The program also checks the formula on 18 small instances by directly constructing the even-secret and odd-secret density matrices and comparing the result with an eigenvalue calculation. A nineteenth check uses the analytical example below.
 
-## Come vengono calcolati i dati
+## Data computation
 
-I conteggi sono calcolati tramite programmazione dinamica:
+The counts are computed by dynamic programming:
 
 $$
 c_0[0]=1,\qquad
 c_{j+1}[u]=c_j[u]+c_j[u-k_{j+1}].
 $$
 
-Tutti i conteggi sono interi esatti `int64`; nell'esperimento il totale non supera `2^24`. Le radici quadrate e la somma finale sono valutate in `float64`, quindi il valore di `beta` è numerico e non un certificato formale con aritmetica esatta.
+All counts are exact `int64` integers; their total does not exceed `2^24` in this experiment. Square roots and the final sum are evaluated in `float64`, so the value of `beta` is numerical rather than a formal certificate using exact arithmetic.
 
-I controlli su `n`, etichette, griglia, seed e numero di prove sono condivisi con il primo script. Inoltre il limite `m<63` viene verificato **prima** di allocare la tabella e avviare la DP, così che il totale `2^m` resti rappresentabile in `int64`. Il metadato `count_arithmetic` riporta il massimo `m` della griglia effettivamente richiesta, anche con argomenti personalizzati.
+Checks on `n`, labels, the parameter grid, the seed, and the number of trials are shared with the first script. In addition, the limit `m<63` is checked **before** allocating the table or starting the DP, so the total `2^m` remains representable in `int64`. The `count_arithmetic` metadata field reports the maximum `m` of the requested grid, including when custom arguments are supplied.
 
-Il costo della DP è `O(m 2^n)` in tempo e `O(2^n)` in memoria: **il calcolo è esponenziale in n**. Il programma valuta la prestazione della misura ottimale, senza costruire un circuito efficiente che la realizzi.
+The DP requires `O(m 2^n)` time and `O(2^n)` memory: **the computation is exponential in n**. The program evaluates the performance of the optimal measurement without constructing an efficient circuit that implements it.
 
-## Riproduzione e file
+## Reproduction and files
 
 ```bash
 python parity_advantage.py --seed 2026120602 --trials 20
 ```
 
-- `parity_advantage.py`: script autonomo, che importa il solver locale `signed_relations.py`.
-- `parity_advantage_raw.csv`: 300 istanze con etichette, bias e probabilità ottimale.
-- `parity_advantage_summary.json`: metadati, risultati aggregati e esempio analitico.
+- `parity_advantage.py`: executable script importing the local solver `signed_relations.py`.
+- `parity_advantage_raw.csv`: 300 instances with labels, bias, and optimal success probability.
+- `parity_advantage_summary.json`: metadata, aggregated results, and the analytical example.
 
-Griglia: `n=8,12,16`; `m=8,12,16,20,24`; 20 prove per coppia. Durata registrata nell'ultima esecuzione: **0,828 secondi**. Il supporto minimo è calcolato anche in questa griglia per `m≤20`; per `m=24` viene marcato `not_computed`, senza confonderlo con assenza di relazione.
+Grid: `n=8,12,16`; `m=8,12,16,20,24`; 20 trials per pair. Recorded runtime of the latest execution: **0.828 seconds**. Minimum support is also computed on this grid for `m≤20`; for `m=24`, it is marked `not_computed`, which is distinct from the absence of a relation.
 
-## Risultato illustrativo per n=16
+## Illustrative results for n=16
 
-| m | Prove | Prove con bias zero | Bias mediano | Probabilità ottimale mediana | Supporto minimo mediano, dove calcolato e se esiste |
+| m | Trials | Trials with zero bias | Median bias | Median optimal success probability | Median minimum support, where computed and a relation exists |
 |---:|---:|---:|---:|---:|---:|
-| 8 | 20 | 20 | 0 | 0,500000 | Nessuna relazione |
-| 12 | 20 | 0 | 0,033213 | 0,533213 | 6 |
-| 16 | 20 | 0 | 0,306236 | 0,806236 | 5 |
-| 20 | 20 | 0 | 0,493348 | 0,993348 | 4 |
-| 24 | 20 | 0 | 0,499646 | 0,999646 | Non calcolato |
+| 8 | 20 | 20 | 0 | 0.500000 | No relation |
+| 12 | 20 | 0 | 0.033213 | 0.533213 | 6 |
+| 16 | 20 | 0 | 0.306236 | 0.806236 | 5 |
+| 20 | 20 | 0 | 0.493348 | 0.993348 | 4 |
+| 24 | 20 | 0 | 0.499646 | 0.999646 | Not computed |
 
-Queste sono frequenze e mediane su un campione finito, non garanzie asintotiche. Le etichette sono nuove rispetto alla prima griglia sperimentale; le mediane di supporto non devono coincidere esattamente fra esperimenti indipendenti.
+These are frequencies and medians over a finite sample, not asymptotic guarantees. The labels are newly sampled rather than reused from the first experimental grid; support medians need not agree exactly between independent experiments.
 
-## Un controesempio alla sufficienza della sola esistenza
+## A counterexample to the sufficiency of existence alone
 
-Per `N=64` e
+For `N=64` and
 
 $$
 \mathbf k=(1,2,4,8,17),
 $$
 
-la somma di tutte le etichette è 32, e il supporto minimo di una relazione con bersaglio 32 è 5. Le somme binarie possibili sono gli interi `0,…,15` e `17,…,32`, ognuno una sola volta. L'unica coppia di residui distante 32 è quindi `(0,32)`:
+the sum of all labels is 32, and the minimum support of a relation with target 32 is 5. The possible binary subset sums are the integers `0,…,15` and `17,…,32`, each occurring once. The only pair of residues separated by 32 is therefore `(0,32)`:
 
 $$
 \beta=\frac1{32},\qquad
-P_{\rm opt}=\frac{17}{32}=0{,}53125.
+P_{\rm opt}=\frac{17}{32}=0.53125.
 $$
 
-La relazione esiste, ma l'accuratezza ottimale su questo blocco è solo di poco superiore al caso. Questo rende concreta la distinzione tra:
+The relation exists, but the optimal accuracy on this block is only slightly above random guessing. This makes the following distinctions concrete:
 
-1. esistenza di una relazione;
-2. quantità di informazione utile;
-3. costo per trovare la relazione;
-4. costo per realizzare la misura.
+1. existence of a relation;
+2. amount of useful information;
+3. cost of finding the relation;
+4. cost of implementing the measurement.
 
-La metrica `r_min` affronta soprattutto il primo punto. `beta` affronta il secondo; nessuna delle due, da sola, risolve il terzo o il quarto.
+The metric `r_min` primarily addresses the first point. The metric `beta` addresses the second; neither alone resolves the third or fourth.
+
+## Figure generation
+
+```bash
+python generate_figures.py
+```
+
+The script reads both saved JSON summaries and regenerates `dcp_relations_parity.png` and `dcp_relations_parity.svg`. In the parity panel, lines show medians and shaded bands show observed minima and maxima, not confidence intervals. The figure metadata records the plotting-library version and source, input, and output hashes.
