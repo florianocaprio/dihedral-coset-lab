@@ -90,7 +90,6 @@ Prerequisiti: Git e `elan`/Lean. Il file `lean-toolchain` seleziona la versione 
 Dalla directory `formal`:
 
 ```bash
-lake update
 lake exe cache get Mathlib/Analysis/SpecialFunctions/Complex/CircleAddChar.lean Mathlib/Tactic.lean
 lake build
 lake env lean DCPParity.lean

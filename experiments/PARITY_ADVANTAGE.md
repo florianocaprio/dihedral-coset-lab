@@ -6,15 +6,15 @@ Questo secondo esperimento è separato dalla ricerca del supporto minimo. Misura
 
 Sia `c[u]` il numero di vettori binari `x` con `k·x = u mod N`, con `N=2^n`. Poniamo
 
-\[
+$$
 \beta(\mathbf k)=2^{-m}\sum_{u=0}^{N/2-1}\sqrt{c[u]c[u+N/2]}.
-\]
+$$
 
 La probabilità ottimale è
 
-\[
+$$
 P_{\rm opt}=\frac12+\beta(\mathbf k).
-\]
+$$
 
 La derivazione teorica usa la decomposizione in coppie di residui opposti e il limite di Helstrom. Il programma controlla inoltre la formula su 18 piccole istanze costruendo direttamente le matrici densità dei segreti pari e dispari e confrontando il risultato con un calcolo dei loro autovalori. Un diciannovesimo controllo usa l'esempio analitico riportato sotto.
 
@@ -22,10 +22,10 @@ La derivazione teorica usa la decomposizione in coppie di residui opposti e il l
 
 I conteggi sono calcolati tramite programmazione dinamica:
 
-\[
+$$
 c_0[0]=1,\qquad
 c_{j+1}[u]=c_j[u]+c_j[u-k_{j+1}].
-\]
+$$
 
 Tutti i conteggi sono interi esatti `int64`; nell'esperimento il totale non supera `2^24`. Le radici quadrate e la somma finale sono valutate in `float64`, quindi il valore di `beta` è numerico e non un certificato formale con aritmetica esatta.
 
@@ -61,16 +61,16 @@ Queste sono frequenze e mediane su un campione finito, non garanzie asintotiche.
 
 Per `N=64` e
 
-\[
+$$
 \mathbf k=(1,2,4,8,17),
-\]
+$$
 
 la somma di tutte le etichette è 32, e il supporto minimo di una relazione con bersaglio 32 è 5. Le somme binarie possibili sono gli interi `0,…,15` e `17,…,32`, ognuno una sola volta. L'unica coppia di residui distante 32 è quindi `(0,32)`:
 
-\[
+$$
 \beta=\frac1{32},\qquad
 P_{\rm opt}=\frac{17}{32}=0{,}53125.
-\]
+$$
 
 La relazione esiste, ma l'accuratezza ottimale su questo blocco è solo di poco superiore al caso. Questo rende concreta la distinzione tra:
 

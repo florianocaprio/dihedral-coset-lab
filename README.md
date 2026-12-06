@@ -91,7 +91,7 @@ The formal project pins Lean **4.19.0** and a specific Mathlib commit. With Lean
 
 ```bash
 cd formal
-lake exe cache get
+lake exe cache get Mathlib/Analysis/SpecialFunctions/Complex/CircleAddChar.lean Mathlib/Tactic.lean
 lake build
 lake env lean DCPParity.lean
 ```

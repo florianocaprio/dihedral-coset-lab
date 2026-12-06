@@ -4,10 +4,10 @@
 
 Per etichette indipendenti uniformi `k_i` in `Z/(2^n Z)`, si cerca il supporto minimo di un vettore
 
-\[
+$$
 \delta\in\{-1,0,1\}^m,\qquad
 \sum_i\delta_i k_i\equiv 2^{n-1}\pmod{2^n}.
-\]
+$$
 
 Il supporto è il numero di coefficienti non nulli. Se nessuna relazione esiste, il risultato è `no_relation`, non un limite inferiore dovuto a interruzione della ricerca.
 
@@ -71,11 +71,11 @@ Le mediane condizionate per impostazioni con molte istanze insolubili non descri
 
 Per ogni vettore non nullo con coefficienti `-1,0,1`, la somma modulare è uniforme: almeno un coefficiente è `+1` oppure `-1`, invertibile modulo `2^n`. Inoltre `delta` e `-delta` individuano lo stesso evento, poiché il bersaglio `2^(n-1)` è il proprio opposto modulo `2^n`. Quindi
 
-\[
+$$
 \Pr[r_{\min}\le r]
 \le
 \min\!\left\{1,\frac1{2^n}\sum_{j=1}^{\min(r,m)}\binom mj2^{j-1}\right\}.
-\]
+$$
 
 Non occorre assumere indipendenza fra questi eventi. Il file CDF riporta questa maggiorazione e la frequenza empirica. Una frequenza empirica su 100 prove può superare la maggiorazione della **probabilità vera** a causa della fluttuazione statistica: non costituirebbe una confutazione del teorema.
 
