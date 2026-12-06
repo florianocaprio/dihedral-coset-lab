@@ -110,3 +110,5 @@ propext, Classical.choice, Quot.sound
 The output does not contain `sorryAx`. The elementary half-period results use a subset of these axioms. This is a kernel-checked proof within Lean's standard foundations; it is not a claim of a proof without any axioms.
 
 `verification.log` also records the SHA-256 hash of the checked source. Toolchain, Mathlib, and `.lake` directories are excluded from the project materials.
+
+A subsequent [complete axiom audit](axiom_audit.log) records the exact command, standard input, and output for **all 23 theorem declarations**, with exit status 0. The source hash is unchanged. The new probability and moment arguments in [the mathematical appendix](../docs/parity_moments.md) remain outside this formalization.

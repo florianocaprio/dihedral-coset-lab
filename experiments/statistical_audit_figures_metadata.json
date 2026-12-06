@@ -1,0 +1,23 @@
+{
+  "matplotlib_version": "3.10.8",
+  "numpy_version": "2.3.5",
+  "source_sha256": "e8fde751c5b101d88b1dba0ded489a809cdf79548fb580b22d1aa67b72abd19c",
+  "input_sha256": {
+    "parity_statistical_audit_raw.csv": "2a50a60fbb16c37c93703fbbda161d8691697bedfa7e41fb276b019fdfadd52b",
+    "parity_statistical_audit_summary.json": "b104c9973e9a9938b7d24a114914aabb59e849c6657332ae1291a4ca51d8f768"
+  },
+  "output_sha256": {
+    "statistical_audit_distribution.png": "9e8ddb2bdd33a086fb1e56510f751b08a9b1c04dc2ba697172f39b6aeb7be634",
+    "statistical_audit_distribution.svg": "cb9d5ee75cb660ba66b12b051710821dfcd3eabaa7ed50da8a43b247f6314082"
+  },
+  "overflow_bin": {
+    "threshold": 0.15,
+    "count": 120,
+    "total": 20000
+  },
+  "interpretation": "The upper bound is on the population mean of beta; it is not a bound on a sample median.",
+  "dimensions_pixels": [
+    2448,
+    1098
+  ]
+}

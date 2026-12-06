@@ -16,10 +16,27 @@ The central distinction is between:
 | --- | --- |
 | [Mathematical note](docs/mathematical_note.md) | Definitions, proofs, circuit model, and precise limitations |
 | [Response to the review](docs/review_response.md) | Main corrections and interpretation of the results |
+| [Response to the statistical review](docs/second_review_response.md) | Independent 20,000-instance audit, probability guarantees, and scope corrections |
+| [Exact moments and probability bounds](docs/parity_moments.md) | Pair-count covariances, a lower mean-bias bound, and finite-sample confidence guarantees |
 | [Bibliography audit](docs/bibliography.md) | Primary references and version dates checked on 6 December 2026 |
 | [Signed-relation experiment](experiments/README.md) | Exact minimum-support search on 2,000 random instances |
 | [Parity-information experiment](experiments/PARITY_ADVANTAGE.md) | Optimal statistical bias on 300 random instances |
+| [Expanded statistical audit](experiments/PARITY_STATISTICAL_AUDIT.md) | Original observations, independent replication, dispersion, and all 20,000 new records |
 | [Lean formalization](formal/README.md) | Exact scope, pinned dependencies, and compilation instructions |
+
+If the rendered mathematical note does not load, its [plain source](https://raw.githubusercontent.com/florianocaprio/dihedral-coset-lab/main/docs/mathematical_note.md) is available directly.
+
+## Statistical audit update
+
+The original 20 observations at $n=16,m=12$ were independently reproduced exactly. Their mean bias was 0.0431283 and median bias 0.0332133. A new run of **20,000 independent label instances** gives a mean of **0.0302270**, median 0.0224609, and sample standard deviation 0.0293250.
+
+The original small sample was high and should remain identified as exploratory. The new mean lies within the proved population-mean interval
+
+$$
+0.0300990943073\ldots\le\mathbb E\beta\le0.03124237060546875.
+$$
+
+The upper endpoint is an expectation bound, not a bound on every observation or sample median. Exact second moments show that an independent-pair Poisson approximation substantially underestimates dispersion. The [audit](experiments/PARITY_STATISTICAL_AUDIT.md) includes sample statistics, independent groups of 20, a Bernstein confidence interval based on an analytic variance bound, and reproducible raw data. The [proof appendix](docs/parity_moments.md) derives the formulas. The original datasets have been preserved.
 
 ## Main formula
 
@@ -64,9 +81,13 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 python experiments/signed_relations.py --seed 2026120601 --trials 100 --output-dir results/local/signed
 python experiments/parity_advantage.py --seed 2026120602 --trials 20 --output-dir results/local/parity
+python experiments/parity_statistical_audit.py --seed 2026120603 --trials 20000 --output-dir results/local/audit
+python experiments/verify_moment_identities.py --output results/local/moment_identity_checks.json
 ```
 
-The committed reference data remain in `experiments/`. Both scripts run independent small-case checks before the experiments and record the seed, software versions, source SHA256, and timings. Labels and witnesses are retained in the raw CSV files. Numerical results are reproducible; wall times are machine dependent.
+The committed reference data remain in `experiments/`. The two original experiment scripts run independent small-case checks before the experiments and record the seed, software versions, source SHA256, and timings. The statistical audit cross-checks its separate enumeration against the original dynamic program; the moment checker uses exhaustive exact arithmetic. Labels and witnesses are retained in the raw CSV files. Numerical results are reproducible; wall times are machine dependent.
+
+The expanded audit independently enumerates Boolean subset sums and checks 120 instances against the original dynamic program. The moment-identity checker exhausts 5,050 small label vectors across 12 settings and verifies the mean, variance, and collision-triple identities with exact rational arithmetic.
 
 For the small-case checks only:
 
@@ -81,9 +102,10 @@ To regenerate the figure from the committed summaries:
 ```bash
 python -m pip install -r requirements-plots.txt
 python experiments/generate_figures.py
+python experiments/statistical_audit_figures.py
 ```
 
-The shaded bands show observed minima and maxima, not confidence intervals. Figure metadata record the hashes of both inputs and outputs.
+In the original experiment figure, shaded bands show observed minima and maxima, not confidence intervals. The statistical-audit figure uses histograms of individual biases and group medians. Figure metadata record the hashes of both inputs and outputs.
 
 ## Reproduce the formal check
 

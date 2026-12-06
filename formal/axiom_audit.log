@@ -1,0 +1,66 @@
+DCP all-theorem axiomatic dependency audit
+Verification date: 2026-12-06
+
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Mathlib commit: c44e0c8ee63ca166450922a373c7409c5d26b00b
+Source: DCPParity.lean
+Source SHA-256: 23dcf485fc8792f7acff0d4f67c0d2e5becfa13a87eae62f1f4e02d884ac5d19
+Theorem declarations audited: 23
+
+Working directory: /workspace/scratch/58efce2f3977/dcp_review/formal
+Command: /workspace/scratch/58efce2f3977/dcp_review_tools/lean-4.19.0-linux/bin/lake env lean --stdin
+
+STDIN:
+import DCPParity
+#print axioms DCP.phase_sum
+#print axioms DCP.phase_conj
+#print axioms DCP.phase_outer
+#print axioms DCP.spectral_peak
+#print axioms DCP.phase_of_nonzero_involution
+#print axioms DCP.phase_mul_involution
+#print axioms DCP.even_weight
+#print axioms DCP.odd_weight
+#print axioms DCP.contrast_eq
+#print axioms DCP.contrast_involution
+#print axioms DCP.evenKernel_eq_parity_sum
+#print axioms DCP.oddKernel_eq_parity_sum
+#print axioms DCP.kernel_difference
+#print axioms DCP.kernels_equal_of_no_relation
+#print axioms DCP.relation_of_kernels_ne
+#print axioms DCP.kernels_ne_of_relation
+#print axioms DCP.kernels_ne_iff_relation
+#print axioms DCP.signedDifference_values
+#print axioms DCP.cubeFrequency_sub
+#print axioms DCP.signed_relation_of_cube_kernels_ne
+#print axioms DCP.cube_kernels_ne_iff_signed_relation
+#print axioms DCP.half_add_half
+#print axioms DCP.half_ne_zero
+
+STDOUT:
+'DCP.phase_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DCP.phase_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DCP.phase_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DCP.spectral_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DCP.phase_of_nonzero_involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DCP.phase_mul_involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DCP.even_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DCP.odd_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DCP.contrast_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DCP.contrast_involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DCP.evenKernel_eq_parity_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DCP.oddKernel_eq_parity_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DCP.kernel_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DCP.kernels_equal_of_no_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DCP.relation_of_kernels_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DCP.kernels_ne_of_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DCP.kernels_ne_iff_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DCP.signedDifference_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DCP.cubeFrequency_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DCP.signed_relation_of_cube_kernels_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DCP.cube_kernels_ne_iff_signed_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DCP.half_add_half' depends on axioms: [propext, Quot.sound]
+'DCP.half_ne_zero' depends on axioms: [propext, Quot.sound]
+
+STDERR:
+
+Exit status: 0

@@ -1,5 +1,7 @@
 # Parity information: signal existence and strength
 
+**Statistical follow-up:** the original 20-case sample at $n=16,m=12$ was high. All original values have been independently reproduced, and an additional 20,000-instance study is reported in [PARITY_STATISTICAL_AUDIT.md](PARITY_STATISTICAL_AUDIT.md). The original raw data and summaries below are preserved. Use the expanded audit for estimates of the population mean and dispersion at these parameters.
+
 This second experiment is separate from the minimum-support search. It measures the **optimal information-theoretic advantage** in distinguishing a uniformly random even secret from a uniformly random odd secret, for fixed labels.
 
 ## Evaluated formula

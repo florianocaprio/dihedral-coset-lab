@@ -1,0 +1,224 @@
+{
+  "method": "exhaustive Boolean and label enumeration; exact Python integers and Fractions",
+  "source_sha256": "34f171e0ca0358feaef51c112eccf34961ec637b6361263b6b5b5db52c32c4d9",
+  "parameter_settings": 12,
+  "total_label_vectors": 5050,
+  "results": [
+    {
+      "n": 1,
+      "m": 1,
+      "label_vectors_exhausted": 2,
+      "exact_mean_Z": {
+        "numerator": 1,
+        "denominator": 4
+      },
+      "exact_variance_Z": {
+        "numerator": 1,
+        "denominator": 16
+      },
+      "exact_mean_ordered_collision_triples": {
+        "numerator": 0,
+        "denominator": 1
+      },
+      "all_identities_match": true
+    },
+    {
+      "n": 1,
+      "m": 2,
+      "label_vectors_exhausted": 4,
+      "exact_mean_Z": {
+        "numerator": 3,
+        "denominator": 4
+      },
+      "exact_variance_Z": {
+        "numerator": 3,
+        "denominator": 16
+      },
+      "exact_mean_ordered_collision_triples": {
+        "numerator": 6,
+        "denominator": 1
+      },
+      "all_identities_match": true
+    },
+    {
+      "n": 1,
+      "m": 3,
+      "label_vectors_exhausted": 8,
+      "exact_mean_Z": {
+        "numerator": 7,
+        "denominator": 4
+      },
+      "exact_variance_Z": {
+        "numerator": 7,
+        "denominator": 16
+      },
+      "exact_mean_ordered_collision_triples": {
+        "numerator": 84,
+        "denominator": 1
+      },
+      "all_identities_match": true
+    },
+    {
+      "n": 1,
+      "m": 4,
+      "label_vectors_exhausted": 16,
+      "exact_mean_Z": {
+        "numerator": 15,
+        "denominator": 4
+      },
+      "exact_variance_Z": {
+        "numerator": 15,
+        "denominator": 16
+      },
+      "exact_mean_ordered_collision_triples": {
+        "numerator": 840,
+        "denominator": 1
+      },
+      "all_identities_match": true
+    },
+    {
+      "n": 2,
+      "m": 1,
+      "label_vectors_exhausted": 4,
+      "exact_mean_Z": {
+        "numerator": 1,
+        "denominator": 8
+      },
+      "exact_variance_Z": {
+        "numerator": 3,
+        "denominator": 64
+      },
+      "exact_mean_ordered_collision_triples": {
+        "numerator": 0,
+        "denominator": 1
+      },
+      "all_identities_match": true
+    },
+    {
+      "n": 2,
+      "m": 2,
+      "label_vectors_exhausted": 16,
+      "exact_mean_Z": {
+        "numerator": 3,
+        "denominator": 8
+      },
+      "exact_variance_Z": {
+        "numerator": 1,
+        "denominator": 8
+      },
+      "exact_mean_ordered_collision_triples": {
+        "numerator": 3,
+        "denominator": 2
+      },
+      "all_identities_match": true
+    },
+    {
+      "n": 2,
+      "m": 3,
+      "label_vectors_exhausted": 64,
+      "exact_mean_Z": {
+        "numerator": 7,
+        "denominator": 8
+      },
+      "exact_variance_Z": {
+        "numerator": 33,
+        "denominator": 128
+      },
+      "exact_mean_ordered_collision_triples": {
+        "numerator": 21,
+        "denominator": 1
+      },
+      "all_identities_match": true
+    },
+    {
+      "n": 2,
+      "m": 4,
+      "label_vectors_exhausted": 256,
+      "exact_mean_Z": {
+        "numerator": 15,
+        "denominator": 8
+      },
+      "exact_variance_Z": {
+        "numerator": 125,
+        "denominator": 256
+      },
+      "exact_mean_ordered_collision_triples": {
+        "numerator": 210,
+        "denominator": 1
+      },
+      "all_identities_match": true
+    },
+    {
+      "n": 3,
+      "m": 1,
+      "label_vectors_exhausted": 8,
+      "exact_mean_Z": {
+        "numerator": 1,
+        "denominator": 16
+      },
+      "exact_variance_Z": {
+        "numerator": 7,
+        "denominator": 256
+      },
+      "exact_mean_ordered_collision_triples": {
+        "numerator": 0,
+        "denominator": 1
+      },
+      "all_identities_match": true
+    },
+    {
+      "n": 3,
+      "m": 2,
+      "label_vectors_exhausted": 64,
+      "exact_mean_Z": {
+        "numerator": 3,
+        "denominator": 16
+      },
+      "exact_variance_Z": {
+        "numerator": 9,
+        "denominator": 128
+      },
+      "exact_mean_ordered_collision_triples": {
+        "numerator": 3,
+        "denominator": 8
+      },
+      "all_identities_match": true
+    },
+    {
+      "n": 3,
+      "m": 3,
+      "label_vectors_exhausted": 512,
+      "exact_mean_Z": {
+        "numerator": 7,
+        "denominator": 16
+      },
+      "exact_variance_Z": {
+        "numerator": 71,
+        "denominator": 512
+      },
+      "exact_mean_ordered_collision_triples": {
+        "numerator": 21,
+        "denominator": 4
+      },
+      "all_identities_match": true
+    },
+    {
+      "n": 3,
+      "m": 4,
+      "label_vectors_exhausted": 4096,
+      "exact_mean_Z": {
+        "numerator": 15,
+        "denominator": 16
+      },
+      "exact_variance_Z": {
+        "numerator": 255,
+        "denominator": 1024
+      },
+      "exact_mean_ordered_collision_triples": {
+        "numerator": 105,
+        "denominator": 2
+      },
+      "all_identities_match": true
+    }
+  ]
+}

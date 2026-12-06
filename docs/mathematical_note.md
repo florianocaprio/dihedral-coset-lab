@@ -2,6 +2,8 @@
 
 Research note, 6 December 2026.
 
+The [exact-moment appendix](parity_moments.md) and [expanded statistical audit](../experiments/PARITY_STATISTICAL_AUDIT.md) address the subsequent review of small-sample dispersion. A [plain-source version](https://raw.githubusercontent.com/florianocaprio/dihedral-coset-lab/main/docs/mathematical_note.md) is available if the rendered page does not load.
+
 ## Status and scope
 
 This note gives self-contained finite-dimensional proofs and a reproducible experimental program. It separates information-theoretic distinguishability, explicit signed-relation search, and efficient implementation of a measurement. It does not claim a new efficient DCP algorithm or a separation from all classical algorithms.
@@ -299,6 +301,16 @@ For $m=\Theta(n)$, the condition strengthens to $r=\Omega(n)$, because $r\log(m/
 
 These are necessary conditions within the stated model. They do not prove that the lower bound is attainable, that all shallow hybrid algorithms fail, or that a logarithmic-depth implementation exists. Measuring many individual qubits and decoding all their outcomes classically is outside this single-output argument.
 
+The restriction on a selected cone is meaningful even when the total sample count exceeds the information threshold. For example, $n=64$, $m=128$, and $d=2$ give $r=4$ and the mean-bias bound
+
+$$
+\frac{\sum_{j=1}^{4}\binom{128}{j}}{2\cdot2^{64}}
+=\frac{11{,}017{,}632}{2^{65}}
+\approx2.98633514\times10^{-13}.
+$$
+
+This example has $m>n$, so the global low-sample information barrier alone does not explain the restricted-output bound. No claim is made here that the bound is a new result in the literature.
+
 ## 7. A measure-first X/Y baseline
 
 Fix a failure target $0<\eta<1$ and a positive integer number of samples $M$. For each independent phase sample with uniform label $k$, choose the $X$ or $Y$ basis with probability $1/2$ and record the outcome $z\in\{-1,+1\}$ together with both the label and the basis. Define $W=2z$ for $X$ and $W=2iz$ for $Y$. With $\phi=2\pi ks/N$,
@@ -383,3 +395,35 @@ The Lean core proves finite character identities, the normalized parity-kernel f
 The research question is now more specific: can one design a uniformly constructible measurement that captures an inverse-polynomial or constant fraction of the available bias with a justified resource budget? It may aggregate many relations or act on subset-sum fibers. A proposed compiler must include its own cost; a postselected construction must include its acceptance probability.
 
 A result about arbitrary 0–1 ILP would additionally require a separately proved reduction into the exact DCP input distribution and sample model. The relation between DCP and subset sum does not by itself supply that reverse reduction.
+
+## 11. Statistical refinement after the second review
+
+Define the normalized antipodal pair count
+
+$$
+Z=2^{-m}\sum_{u=0}^{N/2-1}c[u]c[u+N/2],
+\qquad \beta\le Z.
+$$
+
+The [moment appendix](parity_moments.md) proves
+
+$$
+\mathbb EZ=\frac{2^m-1}{2N},
+$$
+
+$$
+\operatorname{Var}Z
+=\frac{(3/2)^m-1}{2N}
++\frac{(2^m-1)/4-((3/2)^m-1)}{N^2}.
+$$
+
+It also bounds the mean loss from multiple assignments in the same fiber. With $M=2^m$ and $\kappa=1-1/\sqrt2$,
+
+$$
+\max\left\{0,\frac{M-1}{2N}-\kappa\frac{(M-1)(M-2)}{N^2}\right\}
+\le\mathbb E\beta\le\min\left\{\frac12,\frac{M-1}{2N}\right\}.
+$$
+
+For $n=16,m=12$, this places the population mean between $0.0300990943073\ldots$ and $0.03124237060546875$. The independent 20,000-instance audit found mean $0.0302270378395\ldots$. Its original 20-instance predecessor was a high sample and is retained without alteration. The audit reports mean, median, standard deviation, confidence bounds, and empirical reference frequencies for groups of 20.
+
+The appendix supplies explicit Markov, Bernstein, and second-moment arguments, with their different meanings stated separately. In particular, an exponentially small expectation already yields a high-probability exclusion by Markov. None of these refinements supplies an efficient implementation of the optimal measurement, and the new moment arguments are not part of the current Lean core.
