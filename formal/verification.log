@@ -1,0 +1,60 @@
+DCP finite-Fourier proof verification
+Session date: 2026-12-06
+
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Mathlib commit: c44e0c8ee63ca166450922a373c7409c5d26b00b
+Source: DCPParity.lean
+Source SHA-256: 23dcf485fc8792f7acff0d4f67c0d2e5becfa13a87eae62f1f4e02d884ac5d19
+
+Working directory: /workspace/scratch/58efce2f3977/dcp_review/formal
+Command: /workspace/scratch/58efce2f3977/dcp_review_tools/lean-4.19.0-linux/bin/lake env lean DCPParity.lean
+
+STDOUT:
+'DCP.cube_kernels_ne_iff_signed_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DCP.evenKernel_eq_parity_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DCP.oddKernel_eq_parity_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DCP.phase_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DCP.phase_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DCP.spectral_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DCP.even_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DCP.odd_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DCP.kernels_ne_iff_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DCP.signed_relation_of_cube_kernels_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DCP.half_add_half' depends on axioms: [propext, Quot.sound]
+'DCP.half_ne_zero' depends on axioms: [propext, Quot.sound]
+'DCP.phase_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DCP.phase_of_nonzero_involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DCP.phase_mul_involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DCP.contrast_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DCP.kernel_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DCP.kernels_equal_of_no_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DCP.relation_of_kernels_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+STDERR:
+
+Exit status: 0
+
+Independent project build:
+Command: /workspace/scratch/58efce2f3977/dcp_review_tools/lean-4.19.0-linux/bin/lake build
+ℹ [2798/2799] Built DCPParity
+info: ././././DCPParity.lean:307:0: 'DCP.cube_kernels_ne_iff_signed_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././DCPParity.lean:308:0: 'DCP.evenKernel_eq_parity_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././DCPParity.lean:309:0: 'DCP.oddKernel_eq_parity_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././DCPParity.lean:310:0: 'DCP.phase_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././DCPParity.lean:311:0: 'DCP.phase_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././DCPParity.lean:312:0: 'DCP.spectral_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././DCPParity.lean:313:0: 'DCP.even_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././DCPParity.lean:314:0: 'DCP.odd_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././DCPParity.lean:315:0: 'DCP.kernels_ne_iff_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././DCPParity.lean:316:0: 'DCP.signed_relation_of_cube_kernels_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././DCPParity.lean:317:0: 'DCP.half_add_half' depends on axioms: [propext, Quot.sound]
+info: ././././DCPParity.lean:318:0: 'DCP.half_ne_zero' depends on axioms: [propext, Quot.sound]
+info: ././././DCPParity.lean:319:0: 'DCP.phase_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././DCPParity.lean:320:0: 'DCP.phase_of_nonzero_involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././DCPParity.lean:321:0: 'DCP.phase_mul_involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././DCPParity.lean:322:0: 'DCP.contrast_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././DCPParity.lean:323:0: 'DCP.kernel_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././DCPParity.lean:324:0: 'DCP.kernels_equal_of_no_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././DCPParity.lean:325:0: 'DCP.relation_of_kernels_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully.
+Exit status: 0 (recorded by the execution tool)

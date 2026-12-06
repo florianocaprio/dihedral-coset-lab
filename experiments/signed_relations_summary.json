@@ -1,0 +1,403 @@
+{
+  "seed": 2026120601,
+  "trials_per_setting": 100,
+  "n_values": [
+    8,
+    12,
+    16,
+    20,
+    24
+  ],
+  "m_values": [
+    12,
+    16,
+    20,
+    22
+  ],
+  "total_instances": 2000,
+  "validation_cases": 106,
+  "rng": "numpy.random.default_rng / PCG64",
+  "numpy_version": "2.3.5",
+  "python_version": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "total_wall_seconds": 21.97093993099952,
+  "algorithm": "exact meet-in-the-middle, all signed half-assignments, per-residue minimum weight",
+  "source_sha256": "5bf586492913539c73e9f8b1878981c439d174b74e995f2b30b93c3c9d2aa580",
+  "summaries": [
+    {
+      "n": 8,
+      "N": 256,
+      "m": 12,
+      "trials": 100,
+      "found": 100,
+      "no_relation": 0,
+      "support_histogram": {
+        "1": 2,
+        "2": 40,
+        "3": 55,
+        "4": 3
+      },
+      "minimum_if_found": 1,
+      "median_if_found": 3.0,
+      "maximum_if_found": 4,
+      "group_seconds": 0.01912094999988767
+    },
+    {
+      "n": 8,
+      "N": 256,
+      "m": 16,
+      "trials": 100,
+      "found": 100,
+      "no_relation": 0,
+      "support_histogram": {
+        "1": 6,
+        "2": 56,
+        "3": 38
+      },
+      "minimum_if_found": 1,
+      "median_if_found": 2.0,
+      "maximum_if_found": 3,
+      "group_seconds": 0.07507724799961579
+    },
+    {
+      "n": 8,
+      "N": 256,
+      "m": 20,
+      "trials": 100,
+      "found": 100,
+      "no_relation": 0,
+      "support_histogram": {
+        "1": 8,
+        "2": 66,
+        "3": 26
+      },
+      "minimum_if_found": 1,
+      "median_if_found": 2.0,
+      "maximum_if_found": 3,
+      "group_seconds": 0.6485833579999962
+    },
+    {
+      "n": 8,
+      "N": 256,
+      "m": 22,
+      "trials": 100,
+      "found": 100,
+      "no_relation": 0,
+      "support_histogram": {
+        "1": 11,
+        "2": 80,
+        "3": 9
+      },
+      "minimum_if_found": 1,
+      "median_if_found": 2.0,
+      "maximum_if_found": 3,
+      "group_seconds": 2.1167565230007312
+    },
+    {
+      "n": 12,
+      "N": 4096,
+      "m": 12,
+      "trials": 100,
+      "found": 100,
+      "no_relation": 0,
+      "support_histogram": {
+        "2": 2,
+        "3": 11,
+        "4": 63,
+        "5": 23,
+        "6": 1
+      },
+      "minimum_if_found": 2,
+      "median_if_found": 4.0,
+      "maximum_if_found": 6,
+      "group_seconds": 0.020671864999712852
+    },
+    {
+      "n": 12,
+      "N": 4096,
+      "m": 16,
+      "trials": 100,
+      "found": 100,
+      "no_relation": 0,
+      "support_histogram": {
+        "1": 1,
+        "2": 3,
+        "3": 40,
+        "4": 55,
+        "5": 1
+      },
+      "minimum_if_found": 1,
+      "median_if_found": 4.0,
+      "maximum_if_found": 5,
+      "group_seconds": 0.10169721200054482
+    },
+    {
+      "n": 12,
+      "N": 4096,
+      "m": 20,
+      "trials": 100,
+      "found": 100,
+      "no_relation": 0,
+      "support_histogram": {
+        "2": 4,
+        "3": 68,
+        "4": 28
+      },
+      "minimum_if_found": 2,
+      "median_if_found": 3.0,
+      "maximum_if_found": 4,
+      "group_seconds": 0.8076483109998662
+    },
+    {
+      "n": 12,
+      "N": 4096,
+      "m": 22,
+      "trials": 100,
+      "found": 100,
+      "no_relation": 0,
+      "support_histogram": {
+        "2": 5,
+        "3": 79,
+        "4": 16
+      },
+      "minimum_if_found": 2,
+      "median_if_found": 3.0,
+      "maximum_if_found": 4,
+      "group_seconds": 2.7199098199998843
+    },
+    {
+      "n": 16,
+      "N": 65536,
+      "m": 12,
+      "trials": 100,
+      "found": 100,
+      "no_relation": 0,
+      "support_histogram": {
+        "2": 1,
+        "4": 4,
+        "5": 14,
+        "6": 32,
+        "7": 36,
+        "8": 7,
+        "9": 6
+      },
+      "minimum_if_found": 2,
+      "median_if_found": 6.0,
+      "maximum_if_found": 9,
+      "group_seconds": 0.02390159400056291
+    },
+    {
+      "n": 16,
+      "N": 65536,
+      "m": 16,
+      "trials": 100,
+      "found": 100,
+      "no_relation": 0,
+      "support_histogram": {
+        "2": 1,
+        "3": 3,
+        "4": 19,
+        "5": 52,
+        "6": 25
+      },
+      "minimum_if_found": 2,
+      "median_if_found": 5.0,
+      "maximum_if_found": 6,
+      "group_seconds": 0.11588962499990885
+    },
+    {
+      "n": 16,
+      "N": 65536,
+      "m": 20,
+      "trials": 100,
+      "found": 100,
+      "no_relation": 0,
+      "support_histogram": {
+        "3": 5,
+        "4": 43,
+        "5": 51,
+        "6": 1
+      },
+      "minimum_if_found": 3,
+      "median_if_found": 5.0,
+      "maximum_if_found": 6,
+      "group_seconds": 1.3769020989993805
+    },
+    {
+      "n": 16,
+      "N": 65536,
+      "m": 22,
+      "trials": 100,
+      "found": 100,
+      "no_relation": 0,
+      "support_histogram": {
+        "2": 2,
+        "3": 9,
+        "4": 44,
+        "5": 45
+      },
+      "minimum_if_found": 2,
+      "median_if_found": 4.0,
+      "maximum_if_found": 5,
+      "group_seconds": 3.411435617999814
+    },
+    {
+      "n": 20,
+      "N": 1048576,
+      "m": 12,
+      "trials": 100,
+      "found": 20,
+      "no_relation": 80,
+      "support_histogram": {
+        "4": 1,
+        "5": 1,
+        "6": 1,
+        "7": 2,
+        "8": 5,
+        "9": 7,
+        "10": 3,
+        "none": 80
+      },
+      "minimum_if_found": 4,
+      "median_if_found": 8.5,
+      "maximum_if_found": 10,
+      "group_seconds": 0.01917152599980909
+    },
+    {
+      "n": 20,
+      "N": 1048576,
+      "m": 16,
+      "trials": 100,
+      "found": 100,
+      "no_relation": 0,
+      "support_histogram": {
+        "4": 3,
+        "5": 3,
+        "6": 20,
+        "7": 35,
+        "8": 30,
+        "9": 9
+      },
+      "minimum_if_found": 4,
+      "median_if_found": 7.0,
+      "maximum_if_found": 9,
+      "group_seconds": 0.10085633400012739
+    },
+    {
+      "n": 20,
+      "N": 1048576,
+      "m": 20,
+      "trials": 100,
+      "found": 100,
+      "no_relation": 0,
+      "support_histogram": {
+        "4": 7,
+        "5": 21,
+        "6": 57,
+        "7": 15
+      },
+      "minimum_if_found": 4,
+      "median_if_found": 6.0,
+      "maximum_if_found": 7,
+      "group_seconds": 1.0591203679996397
+    },
+    {
+      "n": 20,
+      "N": 1048576,
+      "m": 22,
+      "trials": 100,
+      "found": 100,
+      "no_relation": 0,
+      "support_histogram": {
+        "4": 5,
+        "5": 24,
+        "6": 60,
+        "7": 11
+      },
+      "minimum_if_found": 4,
+      "median_if_found": 6.0,
+      "maximum_if_found": 7,
+      "group_seconds": 3.796651403999931
+    },
+    {
+      "n": 24,
+      "N": 16777216,
+      "m": 12,
+      "trials": 100,
+      "found": 1,
+      "no_relation": 99,
+      "support_histogram": {
+        "8": 1,
+        "none": 99
+      },
+      "minimum_if_found": 8,
+      "median_if_found": 8.0,
+      "maximum_if_found": 8,
+      "group_seconds": 0.01957806599966716
+    },
+    {
+      "n": 24,
+      "N": 16777216,
+      "m": 16,
+      "trials": 100,
+      "found": 71,
+      "no_relation": 29,
+      "support_histogram": {
+        "6": 2,
+        "7": 6,
+        "8": 10,
+        "9": 7,
+        "10": 20,
+        "11": 13,
+        "12": 7,
+        "13": 1,
+        "14": 5,
+        "none": 29
+      },
+      "minimum_if_found": 6,
+      "median_if_found": 10.0,
+      "maximum_if_found": 14,
+      "group_seconds": 0.10281314100029704
+    },
+    {
+      "n": 24,
+      "N": 16777216,
+      "m": 20,
+      "trials": 100,
+      "found": 100,
+      "no_relation": 0,
+      "support_histogram": {
+        "4": 1,
+        "6": 3,
+        "7": 26,
+        "8": 47,
+        "9": 22,
+        "10": 1
+      },
+      "minimum_if_found": 4,
+      "median_if_found": 8.0,
+      "maximum_if_found": 10,
+      "group_seconds": 1.1039538019995234
+    },
+    {
+      "n": 24,
+      "N": 16777216,
+      "m": 22,
+      "trials": 100,
+      "found": 100,
+      "no_relation": 0,
+      "support_histogram": {
+        "4": 1,
+        "5": 2,
+        "6": 12,
+        "7": 48,
+        "8": 35,
+        "9": 2
+      },
+      "minimum_if_found": 4,
+      "median_if_found": 7.0,
+      "maximum_if_found": 9,
+      "group_seconds": 4.044915877999301
+    }
+  ]
+}

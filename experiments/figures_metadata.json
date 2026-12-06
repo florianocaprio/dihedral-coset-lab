@@ -1,0 +1,18 @@
+{
+  "matplotlib_version": "3.10.8",
+  "numpy_version": "2.3.5",
+  "source_sha256": "0e4511da7acbfbd869aa399ae315138fb3ae87880e3d28a8eaac887392d7bad2",
+  "input_sha256": {
+    "signed_relations_summary.json": "a284ccf725403ee843a2e2f06160cf743698729e196ed00795f19b6d138d1476",
+    "parity_advantage_summary.json": "3aadc9549398b5a8f6e593b6f6f0bd0ba5261451efd2f4515c03f31740d6a8c1"
+  },
+  "output_sha256": {
+    "dcp_relations_parity.png": "aa6bd730e61550139623f0a3ca07df9abba1ba8ab2f6cd7c5e0810b5f02de173",
+    "dcp_relations_parity.svg": "bc609c6d0354c7b2c609aa15782b64c1ac810b1c42620b0fd1177667d72c3323"
+  },
+  "band_semantics": "observed minimum and maximum across finite trials; not confidence intervals",
+  "png_size_pixels": [
+    2440,
+    1240
+  ]
+}
