@@ -2,6 +2,8 @@
 
 6 December 2026.
 
+**Historical response based on the exploratory datasets.** The 20-case table below is retained for provenance. For $n=16,m=12$, use the subsequent [20,000-case audit](../experiments/PARITY_STATISTICAL_AUDIT.md): median optimal success 52.24609375%, mean optimal success 53.02270378%, and 420 zero-bias cases (2.1%). The convention is $\beta=P_{\rm opt}-1/2$.
+
 The review correctly identifies the role of modular relations and the importance of accounting for classical control. We must, however, distinguish what follows from the calculations from what would require an additional theorem. The accompanying mathematical note explicitly reconstructs the assumptions and proofs.
 
 ## 1. The main correction: existence does not imply classical extraction
@@ -45,7 +47,7 @@ For $n=16$, with 20 trials per row:
 | Number of labels | Median optimal success probability | Interpretation |
 | ---: | ---: | --- |
 | 8 | 50.0000% | No parity information in these trials |
-| 12 | 53.3213% | A relation exists in every trial, but the signal is weak |
+| 12 | 53.3213% | All 20 pilot cases had a relation; 420/20,000 expanded-audit cases did not |
 | 16 | 80.6236% | Substantial information about parity |
 | 20 | 99.3348% | Nearly perfect optimal measurement |
 | 24 | 99.9646% | Nearly perfect optimal measurement |

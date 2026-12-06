@@ -1,18 +1,25 @@
 {
   "matplotlib_version": "3.10.8",
   "numpy_version": "2.3.5",
-  "source_sha256": "d1e0e4a877e89020d466cd861d74ef87211f7001b01ea5625b8b4b936d8b052c",
+  "source_sha256": "08038a51b378ae2127c7d95b611ea9dcfd5bfa7dfab5550f15a315e7ead14c20",
   "input_sha256": {
     "signed_relations_summary.json": "a284ccf725403ee843a2e2f06160cf743698729e196ed00795f19b6d138d1476",
-    "parity_advantage_summary.json": "3aadc9549398b5a8f6e593b6f6f0bd0ba5261451efd2f4515c03f31740d6a8c1"
+    "parity_advantage_summary.json": "3aadc9549398b5a8f6e593b6f6f0bd0ba5261451efd2f4515c03f31740d6a8c1",
+    "parity_statistical_audit_summary.json": "b104c9973e9a9938b7d24a114914aabb59e849c6657332ae1291a4ca51d8f768"
   },
   "output_sha256": {
-    "dcp_relations_parity.png": "02fc80e06a8b6dec9313e47551c838f7fe41eff63782beaa6836036c1471c104",
-    "dcp_relations_parity.svg": "065202697464011e9d2c38664a2925b9bd4fe74429a750d44eba5ee1cc481a07"
+    "dcp_relations_parity.png": "b4f59cb05f58b031d5053440ab960040a26ee20c2cb935c62daeb8165c8ee74a",
+    "dcp_relations_parity.svg": "70054d587a93a223595944dea2d9b04b84d11071a387fef81b8eddb6f2c50a04"
   },
-  "band_semantics": "observed minimum and maximum across finite trials; not confidence intervals",
+  "band_semantics": "observed pilot minimum and maximum across 20 cases per setting; not confidence intervals",
+  "audit_marker": {
+    "n": 16,
+    "m": 12,
+    "trials": 20000,
+    "median_success": 0.5224609375
+  },
   "png_size_pixels": [
     2440,
-    1240
+    1320
   ]
 }

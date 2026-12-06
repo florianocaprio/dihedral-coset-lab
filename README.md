@@ -2,7 +2,7 @@
 
 Reproducible experiments, mathematical derivations, and a Lean 4 formal core for studying parity information in the **Dihedral Coset Problem (DCP)**.
 
-**Current result:** a precise connection between parity distinguishability, signed modular subset-sum relations, and the strength of the available signal. This repository does not establish a polynomial-time DCP algorithm, a quantum computational advantage, an attack on ML-KEM, or a reduction from general 0–1 ILP to DCP.
+**Current result:** finite-size moment formulas and probability bounds that quantify the difference between the existence of parity information and the strength of the available signal. The parity/subset-sum connection and information threshold come from established work. This repository does not establish a polynomial-time DCP algorithm, a quantum computational advantage, an attack on ML-KEM, or a reduction from general 0–1 ILP to DCP.
 
 The central distinction is between:
 
@@ -28,7 +28,19 @@ If the rendered mathematical note does not load, its [plain source](https://raw.
 
 ## Statistical audit update
 
-The original 20 observations at $n=16,m=12$ were independently reproduced exactly. Their mean bias was 0.0431283 and median bias 0.0332133. A new run of **20,000 independent label instances** gives a mean of **0.0302270**, median 0.0224609, and sample standard deviation 0.0293250.
+Throughout this repository, **$\beta=P_{\rm opt}-1/2$**, so success probability is **$P_{\rm opt}=1/2+\beta$**. Bias and success probability must not be interchanged.
+
+At $n=16,m=12$, the original 20 observations were independently reproduced. The expanded audit uses **20,000 additional label instances** from the documented PCG64 stream; the intended sampling model has independent uniform labels.
+
+| Statistic at $n=16,m=12$ | Exploratory 20-case sample | Expanded 20,000-case audit |
+| --- | ---: | ---: |
+| Mean bias $\beta$ | 0.04312833447 | 0.03022703784 |
+| Median bias $\beta$ | 0.03321328871 | 0.02246093750 |
+| Mean optimal success probability | 54.31283345% | 53.02270378% |
+| Median optimal success probability | 53.32132887% | 52.24609375% |
+| Instances without parity information | 0/20 | 420/20,000 (2.1%) |
+
+The audit median is a sample statistic, not the exact population median. The observation that all 20 pilot cases had a relation does not extend to all label vectors. Among 1,000 disjoint groups of 20 audit cases, 48 group medians reached or exceeded the pilot median (an exploratory frequency of 4.8%).
 
 The original small sample was high and should remain identified as exploratory. The new mean lies within the proved population-mean interval
 
@@ -37,6 +49,10 @@ $$
 $$
 
 The upper endpoint is an expectation bound, not a bound on every observation or sample median. Exact second moments show that an independent-pair Poisson approximation substantially underestimates dispersion. The [audit](experiments/PARITY_STATISTICAL_AUDIT.md) includes sample statistics, independent groups of 20, a Bernstein confidence interval based on an analytic variance bound, and reproducible raw data. The [proof appendix](docs/parity_moments.md) derives the formulas. The original datasets have been preserved.
+
+![Expanded audit: individual biases and medians of groups of 20](experiments/statistical_audit_distribution.png)
+
+The audit figure uses the same $\beta=P_{\rm opt}-1/2$ convention as the table. The original median is an empirical comparison threshold, not a population estimate to substitute for the expanded audit.
 
 ## Main formula
 
@@ -69,7 +85,11 @@ $$
 
 for any block $J$ of at most $r$ phase qubits chosen as a function of all labels. This also applies to the backward cone of one output in the explicitly stated two-qubit unitary circuit model.
 
-![Exact relation search and optimal statistical parity information](experiments/dcp_relations_parity.png)
+### Exploratory parameter grid
+
+![Exploratory relation and parity grids, with the expanded audit point identified](experiments/dcp_relations_parity.png)
+
+The curves in panel B retain the original **20 cases per setting**. The separately marked audit at $n=16,m=12$ has median success **52.24609375%**, compared with **53.32132887%** in the pilot. Other grid settings have not been expanded to 20,000 cases.
 
 ## Reproduce the numerical results
 
@@ -105,7 +125,9 @@ python experiments/generate_figures.py
 python experiments/statistical_audit_figures.py
 ```
 
-In the original experiment figure, shaded bands show observed minima and maxima, not confidence intervals. The statistical-audit figure uses histograms of individual biases and group medians. Figure metadata record the hashes of both inputs and outputs.
+In the exploratory-grid figure, shaded bands show observed minima and maxima of the pilot samples, not confidence intervals; the audit is a separate marker. The statistical-audit figure uses histograms of individual biases and group medians. Figure metadata record the hashes of all inputs and outputs.
+
+The [revision provenance](docs/revision_provenance.md) records the relationship between the historical experiment revisions `48c2d8f` and `7f529b5` and the separate manuscript repository.
 
 ## Reproduce the formal check
 

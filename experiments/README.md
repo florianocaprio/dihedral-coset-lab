@@ -67,6 +67,8 @@ Total recorded runtime of the latest execution: **21.97 seconds**. Each row repr
 
 Conditional medians for settings with many insoluble instances do not provide a guarantee over all instances. In particular, the median of 8 for `n=24,m=12` comes from **a single** instance out of 100.
 
+Likewise, the `n=16,m=12` row reports relations in all **100 cases of this exploratory support study**, not in every possible instance. A separate [20,000-case parity audit](PARITY_STATISTICAL_AUDIT.md) at the same parameters contains **420 cases without a relation (2.1%)**. These studies use different documented streams; their finite-sample counts need not agree.
+
 ## Comparison with the probability bound
 
 For each fixed nonzero vector with coefficients `-1,0,1`, the modular sum is uniform: at least one coefficient is `+1` or `-1`, which is invertible modulo `2^n`. Moreover, `delta` and `-delta` define the same event, because the target `2^(n-1)` is its own additive inverse modulo `2^n`. Therefore,
@@ -95,4 +97,4 @@ For example, for `n=24,m=22`, the median support of 7 implies only a necessary c
 python generate_figures.py
 ```
 
-The command reads the two existing JSON summary files and produces `dcp_relations_parity.png` and `dcp_relations_parity.svg`. Panel A shows the minimum-support CDF at `n=24`, keeping instances without a relation in the denominator. Panel B shows the median optimal success probability for `n=8,12,16`; the bands represent the **observed** minimum and maximum, not confidence intervals. `figures_metadata.json` records Matplotlib 3.10.8 and hashes of the source, data, and images.
+The command reads the two exploratory JSON summaries and the expanded-audit summary, then produces `dcp_relations_parity.png` and `dcp_relations_parity.svg`. Panel A shows the minimum-support CDF at `n=24`, keeping instances without a relation in the denominator. Panel B shows the pilot median optimal success probability for `n=8,12,16`; the bands represent the **observed** pilot minimum and maximum, not confidence intervals. A separate marker identifies the 20,000-case audit median at `n=16,m=12`. `figures_metadata.json` records the plotting version and hashes of all sources, data, and images.

@@ -1,6 +1,6 @@
 # Parity information: signal existence and strength
 
-**Statistical follow-up:** the original 20-case sample at $n=16,m=12$ was high. All original values have been independently reproduced, and an additional 20,000-instance study is reported in [PARITY_STATISTICAL_AUDIT.md](PARITY_STATISTICAL_AUDIT.md). The original raw data and summaries below are preserved. Use the expanded audit for estimates of the population mean and dispersion at these parameters.
+**Exploratory grid; expanded audit available:** the original 20-case sample at $n=16,m=12$ was high. All original values have been independently reproduced, and an additional 20,000-instance study is reported in [PARITY_STATISTICAL_AUDIT.md](PARITY_STATISTICAL_AUDIT.md). Its sample median success probability is **52.24609375%**, and **420/20,000 cases (2.1%)** have zero bias. The original raw data and summaries below are preserved. Use the expanded audit for estimates of the population mean and dispersion at these parameters. Throughout, $P_{\rm opt}=1/2+\beta$.
 
 This second experiment is separate from the minimum-support search. It measures the **optimal information-theoretic advantage** in distinguishing a uniformly random even secret from a uniformly random odd secret, for fixed labels.
 
@@ -47,7 +47,7 @@ python parity_advantage.py --seed 2026120602 --trials 20
 
 Grid: `n=8,12,16`; `m=8,12,16,20,24`; 20 trials per pair. Recorded runtime of the latest execution: **0.828 seconds**. Minimum support is also computed on this grid for `m≤20`; for `m=24`, it is marked `not_computed`, which is distinct from the absence of a relation.
 
-## Illustrative results for n=16
+## Historical exploratory results for n=16 (20 cases per setting)
 
 | m | Trials | Trials with zero bias | Median bias | Median optimal success probability | Median minimum support, where computed and a relation exists |
 |---:|---:|---:|---:|---:|---:|
@@ -57,7 +57,16 @@ Grid: `n=8,12,16`; `m=8,12,16,20,24`; 20 trials per pair. Recorded runtime of th
 | 20 | 20 | 0 | 0.493348 | 0.993348 | 4 |
 | 24 | 20 | 0 | 0.499646 | 0.999646 | Not computed |
 
-These are frequencies and medians over a finite sample, not asymptotic guarantees. The labels are newly sampled rather than reused from the first experimental grid; support medians need not agree exactly between independent experiments.
+These are frequencies and medians over the original finite sample, not asymptotic guarantees. In particular, the zero in the $m=12$ row means zero of those 20 cases, not impossibility of a zero-bias instance. The labels are newly sampled rather than reused from the first experimental grid; support medians need not agree exactly between independent experiments.
+
+### Expanded reference at n=16, m=12
+
+| Dataset | Cases | Zero-bias cases | Mean bias | Median bias | Median optimal success |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original pilot | 20 | 0 | 0.04312833447 | 0.03321328871 | 53.32132887% |
+| Expanded audit | 20,000 | 420 (2.1%) | 0.03022703784 | 0.02246093750 | 52.24609375% |
+
+The 4.8% comparison in the audit is the fraction of 1,000 disjoint groups of 20 whose median reaches the pilot median. It is not the fraction of individual instances exceeding that value, nor a preregistered hypothesis-test result.
 
 ## A counterexample to the sufficiency of existence alone
 
@@ -89,4 +98,4 @@ The metric `r_min` primarily addresses the first point. The metric `beta` addres
 python generate_figures.py
 ```
 
-The script reads both saved JSON summaries and regenerates `dcp_relations_parity.png` and `dcp_relations_parity.svg`. In the parity panel, lines show medians and shaded bands show observed minima and maxima, not confidence intervals. The figure metadata records the plotting-library version and source, input, and output hashes.
+The script reads the two exploratory JSON summaries and the expanded-audit summary, then regenerates `dcp_relations_parity.png` and `dcp_relations_parity.svg`. In the parity panel, lines show pilot medians and shaded bands show pilot minima and maxima, not confidence intervals. A separate marker shows the 20,000-case audit median at $n=16,m=12$. The figure metadata records the plotting-library version and all source, input, and output hashes.

@@ -50,6 +50,8 @@ All quantities in the following table are biases above the random-guessing basel
 
 The distribution is right-skewed. In the new dataset, the 5th and 95th percentiles are approximately 0.001953 and 0.082505. There are 420 zero-bias instances out of 20,000, and the largest bias is 0.5. Reporting only the original median concealed this variability.
 
+Using $P_{\rm opt}=1/2+\beta$, the expanded sample has **mean optimal success 53.02270378%** and **median optimal success 52.24609375%**. The zero-bias fraction is **2.1%**; the fraction with a signed relation is **97.9%**. These are sample summaries, not exact population probabilities. The corresponding pilot median success was 53.32132887%, not the median of this larger audit.
+
 ### Uncertainty in the larger-sample mean
 
 A conventional normal approximation gives the following 95% interval for the population mean bias:
